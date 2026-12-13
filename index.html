@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101310">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FORM">
+  <meta name="description" content="你的私人健身日历与训练收藏">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>FORM · Fitness Journal</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" id="brandMark">F</div>
+        <div><div class="brand-name">FORM<span>.</span></div><div class="brand-sub">YOUR FITNESS JOURNAL</div></div>
+      </div>
+      <button class="icon-button" id="settingsBtn" aria-label="设置" title="设置">⚙</button>
+    </header>
+
+    <main>
+      <section class="page active" id="calendarPage">
+        <div class="eyebrow">YOUR CONSISTENCY, YOUR PACE</div>
+        <div class="hero-row">
+          <div><h1>训练日历<span class="period-dot">.</span></h1><p class="muted">每一次认真训练，都值得被记录。</p></div>
+          <div class="month-summary"><strong id="monthRate">0%</strong><span>本月完成</span></div>
+        </div>
+        <div class="calendar-card">
+          <div class="month-head">
+            <button class="month-arrow" id="prevMonth" aria-label="上个月">‹</button>
+            <div><div class="month-label" id="monthLabel">2026年12月</div><div class="month-sub" id="monthSub">KEEP SHOWING UP</div></div>
+            <button class="month-arrow" id="nextMonth" aria-label="下个月">›</button>
+          </div>
+          <div class="weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="calendar-legend"><span><i class="legend-dot planned"></i>待完成</span><span><i class="legend-dot done"></i>已完成</span><span><i class="legend-dot period-dot-key"></i>生理期</span><span><i class="legend-dot today"></i>今天</span></div>
+        </div>
+        <div class="section-head">
+          <div><div class="eyebrow">DAILY PLAN</div><h2 id="selectedDateTitle">今日训练</h2></div>
+          <button class="text-button" id="addForDay">＋ 添加训练</button>
+        </div>
+        <div class="day-tools">
+          <button class="outline-button" id="periodToggle">◌ 标记生理期</button>
+          <button class="outline-button" id="addPhotoBtn">＋ 添加照片</button>
+        </div>
+        <div id="dayTasks" class="task-list"></div>
+        <button class="text-button photo-visibility-button hidden" id="togglePhotos">显示照片</button>
+        <div id="photoDiary" class="photo-diary-content hidden"><div id="photoGrid" class="photo-grid"></div><div class="photo-empty" id="photoEmpty">这一天还没有照片。</div></div>
+        <div class="quote-card"><span class="quote-mark">“</span><div><strong>进步不必轰轰烈烈。</strong><p>只要今天比昨天多坚持一点。</p></div><span class="quote-tag">STAY IN MOTION</span></div>
+      </section>
+
+      <section class="page" id="libraryPage">
+        <div class="eyebrow">BUILD YOUR ROUTINE</div>
+        <div class="hero-row"><div><h1>训练收藏<span class="period-dot">.</span></h1><p class="muted">把喜欢的训练，收进自己的计划库。</p></div><button class="primary-button compact" id="newTaskBtn">＋ 新建</button></div>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="搜索训练名称或分类" autocomplete="off"></div>
+        <div class="filter-row" id="categoryFilters"></div>
+        <div class="library-count" id="libraryCount">0 个训练项目</div>
+        <div id="libraryList" class="task-list"></div>
+      </section>
+
+      <section class="page" id="comparePage">
+        <div class="eyebrow">SEE YOUR PROGRESS</div>
+        <div class="hero-row"><div><h1>训练对比<span class="period-dot">.</span></h1><p class="muted">把不同日期的记录放在一起，看看自己的变化。</p></div></div>
+        <div class="compare-controls">
+          <label>对比照片 A<select id="compareA"></select></label>
+          <label>对比照片 B<select id="compareB"></select></label>
+        </div>
+        <div id="compareStage" class="compare-stage"><div class="empty-state"><b>选择两张照片开始对比</b>先在训练日历的日期详情中添加照片。</div></div>
+        <div class="compare-note">建议尽量使用相同角度、光线和姿势拍摄，观察长期变化更直观。</div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-page="calendarPage"><span class="tab-icon">▦</span><span>训练日历</span></button>
+      <button class="tab" data-page="libraryPage"><span class="tab-icon">✳</span><span>训练收藏</span></button>
+      <button class="tab" data-page="comparePage"><span class="tab-icon">⇄</span><span>训练对比</span></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal">
+    <section class="modal">
+      <div class="modal-top"><div><div class="eyebrow">WORKOUT COLLECTION</div><h2 id="modalTitle">新建训练</h2></div><button class="close-button" data-close="taskModal">×</button></div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <label>训练名称<input id="taskName" required maxlength="50" placeholder="例如：哑铃弯举"></label>
+        <label>训练分类<select id="taskCategory"><option value="arms">手臂</option><option value="back">背部</option><option value="legs">腿部</option><option value="core">核心 / 腰腹</option><option value="chest">胸部</option><option value="shoulders">肩部</option><option value="cardio">有氧</option><option value="stretch">拉伸 / 恢复</option><option value="other">其他</option></select></label>
+        <label>训练说明 <span class="optional">选填</span><textarea id="taskNote" rows="3" maxlength="240" placeholder="组数、次数、重量或其他备注"></textarea></label>
+        <label>训练链接 <span class="optional">选填</span><input id="taskUrl" type="url" placeholder="https:// 或 App 深度链接"></label>
+        <div class="form-hint">支持网页链接及已安装 App 提供的深度链接。是否能直接打开指定内容，取决于目标 App 的链接支持。</div>
+        <button class="primary-button full" type="submit">保存训练</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="dayPickerModal">
+    <section class="modal">
+      <div class="modal-top"><div><div class="eyebrow">ADD FROM YOUR COLLECTION</div><h2>添加到当天训练</h2><p class="muted" id="dayPickerDate"></p></div><button class="close-button" data-close="dayPickerModal">×</button></div>
+      <div class="search-wrap picker-search"><span>⌕</span><input id="dayPickerSearch" placeholder="搜索收藏的训练项目" autocomplete="off"></div>
+      <div id="dayPickerList" class="task-list"></div>
+      <button class="outline-button full" data-close="dayPickerModal">完成</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="scheduleModal">
+    <section class="modal">
+      <div class="modal-top"><div><div class="eyebrow">ADD TO CALENDAR</div><h2>安排训练</h2></div><button class="close-button" data-close="scheduleModal">×</button></div>
+      <form id="scheduleForm">
+        <input type="hidden" id="scheduleTaskId">
+        <div class="schedule-preview" id="schedulePreview"></div>
+        <label>训练日期<input type="date" id="scheduleDate" required></label>
+        <label>备注 <span class="optional">选填</span><input id="scheduleNote" maxlength="120" placeholder="例如：完成 3 组"></label>
+        <button class="primary-button full" type="submit">加入训练日历</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="photoModal">
+    <section class="modal"><div class="modal-top"><div><div class="eyebrow">PRIVATE PHOTO LOG</div><h2>添加当日照片</h2></div><button class="close-button" data-close="photoModal">×</button></div>
+      <p class="muted">照片仅保存在此设备的本地数据库，不会上传。建议使用 JPG / PNG / WebP。</p>
+      <label class="upload-button photo-upload">选择照片<input id="photoUpload" type="file" accept="image/*" multiple></label>
+      <div class="form-hint" id="photoUploadHint">可以一次选择多张照片。照片记录独立于训练任务。</div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="taskDetailModal">
+    <section class="modal"><div class="modal-top"><div><div class="eyebrow">WORKOUT DETAIL</div><h2 id="detailName">训练详情</h2></div><button class="close-button" data-close="taskDetailModal">×</button></div>
+      <div id="detailInfo" class="detail-info"></div>
+      <p class="form-hint">是否打开对应 App 或网页由你决定。若目标 App 支持深度链接，可跳转到指定内容。</p>
+      <button class="primary-button full" id="detailOpenLink">↗ 打开训练链接</button>
+      <button class="outline-button full" id="detailMarkDone">标记为已完成</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <section class="modal">
+      <div class="modal-top"><div><div class="eyebrow">PERSONALIZE YOUR SPACE</div><h2>应用设置</h2></div><button class="close-button" data-close="settingsModal">×</button></div>
+      <div class="settings-block"><div class="setting-title">自定义应用 Logo</div><p class="muted small">上传方形图片作为应用内标识。建议使用 512 × 512 PNG。</p><div class="logo-setting"><div class="logo-preview" id="logoPreview">F</div><label class="upload-button">上传图片<input id="logoUpload" type="file" accept="image/png,image/jpeg,image/webp"></label><button class="text-button danger" id="resetLogo">恢复默认</button></div></div>
+      <div class="settings-block"><div class="setting-title">训练日历 PDF 导出</div><p class="muted small">选择开始和结束日期，将这段时间内的训练安排、完成状态及生理期标记整理成 PDF。点击导出后，在打印窗口选择“另存为 PDF”。</p><div class="pdf-range"><label>开始日期<input type="date" id="pdfStartDate"></label><label>结束日期<input type="date" id="pdfEndDate"></label></div><button class="primary-button full" id="exportCalendarPdf">导出训练日历 PDF</button></div>
+      <div class="settings-block"><div class="setting-title">数据管理</div><p class="muted small">训练项目与打卡记录保存在当前设备的浏览器本地，不会自动同步到其他设备。</p><button class="outline-button full" id="exportData">导出备份 JSON</button><label class="outline-button full import-label">导入备份 JSON<input type="file" id="importData" accept="application/json"></label></div>
+      <div class="settings-block"><div class="setting-title">安装到 iPhone 主屏幕</div><p class="muted small">在 Safari 中打开部署后的网址，点击“分享”→“添加到主屏幕”。添加后即可作为独立 App 打开。</p></div>
+      <div class="settings-block"><button class="text-button danger" id="clearAll">清空所有本地数据</button></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
