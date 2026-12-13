@@ -141,6 +141,12 @@ function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300)}
 function cat(key){const item=categories[key]||categories.other;return [item[0],item[1]]}
 function taskById(id){return state.tasks.find(t=>t.id===id)}
+function openTaskLink(id){
+ const t=taskById(id);if(!t?.url)return;
+ const url=t.url.trim();
+ if(/^https?:\/\//i.test(url)){window.open(url,"_blank","noopener,noreferrer");}
+ else{window.location.href=url;}
+}
 function entriesFor(day){return state.entries.filter(e=>e.date===day)}
 function showModal(id){$(id).classList.add("open")}
 function closeModal(id){$(id).classList.remove("open")}
@@ -187,7 +193,8 @@ function renderLibrary(){
  $("libraryCount").textContent=`${filtered.length} 个训练项目`;
  const list=$("libraryList");
  if(!filtered.length){list.innerHTML=`<div class="empty-state"><b>${state.tasks.length?"没有找到匹配项目":"收藏夹还是空的"}</b>${state.tasks.length?"试试其他关键词或分类。":"添加你常做的训练，随时安排进日历。"}</div>`;return}
- list.innerHTML=filtered.map(t=>{const c=cat(t.category);return `<article class="task-card"><div class="task-icon">${c[0]}</div><div class="task-main"><div class="task-name">${esc(t.name)}</div><div class="task-meta">${esc(c[1])}${t.note?" · "+esc(t.note):""}${t.url?" · ↗ 有链接":""}</div></div><div class="task-actions"><button class="small-icon" data-schedule="${t.id}" title="加入日历">＋</button><button class="small-icon" data-edit="${t.id}" title="编辑">✎</button><button class="small-icon" data-delete="${t.id}" title="删除">×</button></div></article>`}).join("");
+ list.innerHTML=filtered.map(t=>{const c=cat(t.category);return `<article class="task-card"><div class="task-icon">${c[0]}</div><div class="task-main"><div class="task-name">${esc(t.name)}</div><div class="task-meta">${esc(c[1])}${t.note?" · "+esc(t.note):""}</div>${t.url?`<button class="task-link-button" type="button" data-open-link="${t.id}">↗ 打开训练链接</button>`:""}</div><div class="task-actions"><button class="small-icon" data-schedule="${t.id}" title="加入日历">＋</button><button class="small-icon" data-edit="${t.id}" title="编辑">✎</button><button class="small-icon" data-delete="${t.id}" title="删除">×</button></div></article>`}).join("");
+ list.querySelectorAll("[data-open-link]").forEach(b=>b.onclick=()=>openTaskLink(b.dataset.openLink));
  list.querySelectorAll("[data-schedule]").forEach(b=>b.onclick=()=>openSchedule(b.dataset.schedule,selectedDate));
  list.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editTask(b.dataset.edit));
  list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteTask(b.dataset.delete));
@@ -213,7 +220,7 @@ function showTaskDetail(entryId){
  const c=cat(t.category);$("detailName").textContent=t.name;$("detailInfo").innerHTML=`<div class="detail-cat">${c[0]} ${esc(c[1])} · ${e.done?"已完成":"待完成"}</div><p>${esc(e.date)}</p><div class="detail-note">${esc(t.note||"暂无训练说明")}${e.note?"\n当日备注："+esc(e.note):""}</div>`;
  $("detailOpenLink").style.display=t.url?"block":"none";showModal("taskDetailModal");
 }
-$("detailOpenLink").onclick=()=>{const e=state.entries.find(x=>x.id===activeDetailEntry),t=e&&taskById(e.taskId);if(t?.url)window.open(t.url,"_blank","noopener");};
+$("detailOpenLink").onclick=()=>{const e=state.entries.find(x=>x.id===activeDetailEntry);if(e)openTaskLink(e.taskId);};
 $("detailMarkDone").onclick=()=>{if(activeDetailEntry)toggleDone(activeDetailEntry);closeModal("taskDetailModal")};
 function openTaskForm(t){
  $("taskForm").reset();$("taskId").value=t?.id||"";$("taskName").value=t?.name||"";$("taskCategory").value=t?.category||"arms";$("taskNote").value=t?.note||"";$("taskUrl").value=t?.url||"";

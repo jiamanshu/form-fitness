@@ -282,3 +282,24 @@ h2{font-size:23px}
  #categoryFilters .filter-chip{min-height:40px;padding:8px 11px;font-size:12px;gap:6px}
  #categoryFilters .filter-emoji{font-size:16px;width:19px;height:19px;flex-basis:19px}
 }
+
+/* V15 · Visible link action in each collection item */
+.task-link-button{
+ display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;
+ margin-top:9px;padding:7px 11px;border:1px solid rgba(189,243,74,.28);
+ border-radius:999px;background:rgba(189,243,74,.08);color:var(--green);
+ font:inherit;font-size:13px;font-weight:650;line-height:1.25;cursor:pointer;
+}
+.task-link-button:active{transform:scale(.98)}
+.task-main{min-width:0}
+.task-link-button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* Center both PDF date values and native date-picker text */
+.pdf-range>label input[type="date"]{
+ text-align:center !important;text-align-last:center;padding-left:8px;padding-right:8px;
+}
+.pdf-range>label input[type="date"]::-webkit-date-and-time-value{
+ text-align:center;margin:0 auto;
+}
+.pdf-range>label input[type="date"]::-webkit-datetime-edit{text-align:center}
+.pdf-range>label input[type="date"]::-webkit-calendar-picker-indicator{margin-left:6px}
