@@ -88,3 +88,197 @@
 .calendar-task .category-svg{width:16px;height:16px;stroke-width:1.25}
 
 .calendar-task i .category-svg{width:15px;height:15px;stroke-width:1.2}
+
+/* V12: emoji category marks, with clear sizing across calendar and task cards */
+.task-icon{
+ display:grid;place-items:center;
+ width:54px;height:54px;min-width:54px;
+ border-radius:15px;
+ background:#243B20;
+ border:1px solid rgba(189,243,74,.10);
+ color:#BDF34A;
+ font-size:29px;line-height:1;
+ padding:0;
+}
+.calendar-task .task-icon{
+ display:inline-grid;place-items:center;
+ width:17px;height:17px;min-width:17px;
+ padding:0;border:0;border-radius:0;background:transparent;
+ font-size:13px;line-height:1;
+}
+.schedule-preview .task-icon{font-size:29px}
+
+/* Full, non-overlapping PDF date controls on desktop, tablet and narrow iPhones */
+.pdf-range{
+ display:grid !important;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ width:100%;
+ min-width:0;
+ align-items:start;
+}
+.pdf-range>label{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ width:100%;
+ min-width:0;
+ max-width:100%;
+ overflow:visible;
+ font-size:13px;
+}
+.pdf-range>label input[type="date"]{
+ appearance:none;
+ -webkit-appearance:none;
+ display:block;
+ width:100% !important;
+ min-width:0 !important;
+ max-width:100% !important;
+ height:48px;
+ box-sizing:border-box;
+ margin:0;
+ padding:0 10px;
+ border:1px solid #465443;
+ border-radius:12px;
+ background:#202820;
+ color:var(--text);
+ font:inherit;
+ font-size:14px;
+ line-height:normal;
+ color-scheme:dark;
+}
+.pdf-range>label input[type="date"]::-webkit-date-and-time-value{
+ text-align:left;
+ min-width:0;
+}
+.pdf-range>label input[type="date"]::-webkit-calendar-picker-indicator{
+ opacity:.85;
+ margin:0 0 0 4px;
+ cursor:pointer;
+}
+.pdf-range>label input[type="date"]:focus{
+ outline:2px solid rgba(189,243,74,.25);
+ outline-offset:1px;
+ border-color:var(--green);
+}
+@media(max-width:480px){
+ .pdf-range{grid-template-columns:minmax(0,1fr);gap:12px}
+ .pdf-range>label input[type="date"]{height:50px;font-size:16px;padding:0 12px}
+}
+
+
+/* V13 · Global readability pass: larger type, clearer hierarchy and touch targets */
+:root{font-size:16px}
+body{font-size:16px}
+.app-shell{font-size:15px}
+.brand-name{font-size:18px}
+.brand-sub{font-size:10px;letter-spacing:1.4px}
+.eyebrow{font-size:11px;letter-spacing:1.7px}
+h1{font-size:34px}
+h2{font-size:23px}
+.muted{font-size:14px;line-height:1.65}
+.month-summary strong{font-size:27px}
+.month-summary span{font-size:12px}
+.month-label{font-size:18px}
+.month-sub{font-size:10px}
+.weekdays span{font-size:12px}
+.day-cell{font-size:14px}
+.day-number{width:29px;height:29px}
+.calendar-legend{font-size:12px;gap:14px}
+.task-name{font-size:15px;line-height:1.35}
+.task-meta{font-size:12px;line-height:1.45}
+.task-card{gap:13px;padding:15px}
+.task-icon{width:48px;height:48px;font-size:25px}
+.done-pill,.pending-pill{font-size:11px}
+.quote-card strong{font-size:14px}
+.quote-card p{font-size:12px;line-height:1.5}
+.quote-tag{font-size:9px}
+.text-button{font-size:14px}
+.primary-button{font-size:15px;padding:15px 19px}
+.primary-button.compact{font-size:13px;padding:12px 15px}
+.search-wrap{height:50px}
+.search-wrap input{font-size:15px}
+.filter-chip{font-size:12px;padding:9px 13px}
+.library-count{font-size:12px}
+.empty-state{font-size:14px}
+.empty-state b{font-size:16px}
+.tab{font-size:13px;padding:11px 8px}
+.tab-icon{font-size:20px}
+.modal{padding:24px 22px calc(28px + env(safe-area-inset-bottom))}
+.modal-top h2{font-size:22px}
+.modal form{gap:16px}
+.modal label{font-size:13px;line-height:1.4}
+.modal input,.modal textarea,.modal select{font-size:16px;padding:14px}
+.optional{font-size:12px}
+.form-hint,.small{font-size:12px;line-height:1.65}
+.schedule-preview{font-size:14px;padding:14px}
+.setting-title{font-size:14px}
+.upload-button,.outline-button{font-size:13px;padding:12px 14px}
+.logo-preview{font-size:25px}
+.toast{font-size:13px;padding:13px 17px}
+
+/* Keep the monthly calendar readable while preserving the seven-column layout */
+.day-cell{min-height:70px}
+.calendar-task{
+ font-size:9px;
+ line-height:1.25;
+ gap:3px;
+ padding:3px 2px;
+}
+.calendar-task i{font-size:10px}
+.calendar-task b{font-size:9px}
+.calendar-task .task-icon{font-size:11px;width:15px;height:15px;min-width:15px}
+.day-dots{height:5px}
+.day-dots i{width:5px;height:5px}
+
+@media(max-width:390px){
+ h1{font-size:30px}
+ h2{font-size:21px}
+ .app-shell{padding-left:15px;padding-right:15px}
+ .calendar-card{padding:15px 10px}
+ .weekdays,.calendar-grid{gap:3px}
+ .day-cell{min-height:66px}
+ .day-number{width:27px;height:27px}
+ .calendar-task{font-size:8px;gap:2px;padding:2px 1px}
+ .calendar-task b{font-size:8px}
+ .calendar-task i{font-size:9px}
+ .calendar-legend{font-size:11px;gap:9px}
+ .tab{font-size:12px;gap:5px}
+ .task-name{font-size:14px}
+ .task-meta{font-size:11px}
+}
+@media(min-width:650px){
+ .app-shell{font-size:16px}
+ .task-name{font-size:16px}
+ .task-meta{font-size:13px}
+ .modal label{font-size:14px}
+ .calendar-task,.calendar-task b{font-size:10px}
+}
+
+/* V14 · Category filters show one unique emoji followed by its category name */
+#categoryFilters .filter-chip{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ min-height:42px;
+ padding:9px 13px;
+ font-size:13px;
+ line-height:1.2;
+}
+#categoryFilters .filter-emoji{
+ display:inline-grid;
+ place-items:center;
+ width:20px;
+ height:20px;
+ font-size:17px;
+ line-height:1;
+ flex:0 0 20px;
+}
+#categoryFilters .filter-chip span:last-child{
+ white-space:nowrap;
+}
+@media(max-width:390px){
+ #categoryFilters .filter-chip{min-height:40px;padding:8px 11px;font-size:12px;gap:6px}
+ #categoryFilters .filter-emoji{font-size:16px;width:19px;height:19px;flex-basis:19px}
+}

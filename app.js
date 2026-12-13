@@ -1,8 +1,15 @@
 const $ = id => document.getElementById(id);
 const STORE = "form-fitness-v1";
 const categories = {
-  arms:["手臂"],back:["背部"],legs:["腿部"],core:["核心 / 腰腹"],
-  chest:["胸部"],shoulders:["肩部"],cardio:["有氧"],stretch:["拉伸 / 恢复"],other:["其他"]
+  arms:["💪","手臂"],
+  back:["🪽","背部"],
+  legs:["🦵","腿部"],
+  core:["🔥","核心 / 腰腹"],
+  chest:["🎽","胸部"],
+  shoulders:["🙆‍♀️","肩部"],
+  cardio:["🏃‍♀️","有氧"],
+  stretch:["🧘‍♀️","拉伸 / 恢复"],
+  other:["🎯","其他"]
 };
 const iconPaths = {
   calendar:'<rect x="3" y="4.5" width="18" height="17" rx="4" fill="currentColor"/><path d="M7 3v4M17 3v4" stroke="#253020" stroke-width="2.2" stroke-linecap="round"/><path d="M7.5 11h2.5v2.5H7.5zM14 11h2.5v2.5H14zM7.5 16h2.5v2H7.5z" fill="#253020"/>',
@@ -132,7 +139,7 @@ function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart
 function parseDate(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300)}
-function cat(key){const item=categories[key]||categories.other;return [svgIcon(key,"category-svg"),item[0]]}
+function cat(key){const item=categories[key]||categories.other;return [item[0],item[1]]}
 function taskById(id){return state.tasks.find(t=>t.id===id)}
 function entriesFor(day){return state.entries.filter(e=>e.date===day)}
 function showModal(id){$(id).classList.add("open")}
@@ -187,7 +194,7 @@ function renderLibrary(){
 }
 function renderFilters(){
  const keys=["all",...Object.keys(categories)];
- $("categoryFilters").innerHTML=keys.map(k=>`<button class="filter-chip ${activeCategory===k?"active":""}" data-filter="${k}">${k==="all"?"全部":svgIcon(k,"filter-svg")+" "+categories[k][0]}</button>`).join("");
+ $("categoryFilters").innerHTML=keys.map(k=>`<button class="filter-chip ${activeCategory===k?"active":""}" data-filter="${k}">${k==="all"?"全部":`<span class="filter-emoji" aria-hidden="true">${categories[k][0]}</span><span>${categories[k][1]}</span>`}</button>`).join("");
  $("categoryFilters").querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{activeCategory=b.dataset.filter;renderFilters();renderLibrary()});
 }
 function renderAll(){renderCalendar();renderDay();renderFilters();renderLibrary();applyLogo();renderCompareOptions()}
