@@ -303,3 +303,42 @@ h2{font-size:23px}
 }
 .pdf-range>label input[type="date"]::-webkit-datetime-edit{text-align:center}
 .pdf-range>label input[type="date"]::-webkit-calendar-picker-indicator{margin-left:6px}
+
+
+/* V17 · Vertically center the date value inside each PDF date field */
+.pdf-range>label input[type="date"]{
+ height:50px !important;
+ min-height:50px;
+ box-sizing:border-box;
+ padding-top:0 !important;
+ padding-bottom:0 !important;
+ line-height:50px !important;
+ vertical-align:middle;
+}
+.pdf-range>label input[type="date"]::-webkit-date-and-time-value{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ height:100%;
+ min-height:100%;
+ line-height:normal;
+ margin:0 auto;
+ padding:0;
+}
+.pdf-range>label input[type="date"]::-webkit-datetime-edit{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ height:100%;
+ line-height:normal;
+ padding:0;
+}
+.pdf-range>label input[type="date"]::-webkit-datetime-edit-fields-wrapper{
+ display:flex;
+ align-items:center;
+ height:100%;
+ padding:0;
+}
+.pdf-range>label input[type="date"]::-webkit-calendar-picker-indicator{
+ align-self:center;
+}

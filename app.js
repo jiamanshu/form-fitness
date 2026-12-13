@@ -143,9 +143,14 @@ function cat(key){const item=categories[key]||categories.other;return [item[0],i
 function taskById(id){return state.tasks.find(t=>t.id===id)}
 function openTaskLink(id){
  const t=taskById(id);if(!t?.url)return;
- const url=t.url.trim();
- if(/^https?:\/\//i.test(url)){window.open(url,"_blank","noopener,noreferrer");}
- else{window.location.href=url;}
+ const link=document.createElement("a");
+ link.href=t.url.trim();
+ link.target="_blank";
+ link.rel="noopener noreferrer";
+ link.style.display="none";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
 }
 function entriesFor(day){return state.entries.filter(e=>e.date===day)}
 function showModal(id){$(id).classList.add("open")}
@@ -373,5 +378,13 @@ async function photoById(id){const all=await allPhotos();return all.find(p=>p.id
 async function renderComparison(){const a=await photoById($("compareA").value),b=await photoById($("compareB").value);if(!a||!b||a.id===b.id){$("compareStage").innerHTML=`<div class="empty-state"><b>请选择两张不同的照片</b>可以选择不同日期的记录进行对照。</div>`;return}const ua=blobURL(a.blob),ub=blobURL(b.blob),days=Math.abs((parseDate(b.date)-parseDate(a.date))/86400000);$("compareStage").innerHTML=`<div class="compare-pair"><div class="compare-image"><img src="${ua}" alt="照片 A"><strong>记录 A</strong><span>${esc(a.date)}</span></div><div class="compare-image"><img src="${ub}" alt="照片 B"><strong>记录 B</strong><span>${esc(b.date)}</span></div></div><div class="compare-gap">两次记录相隔 <strong>${days}</strong> 天</div>`}
 $("compareA").onchange=renderComparison;$("compareB").onchange=renderComparison;
 
+let lastResumeRender=0;
+function resumeAppView(){
+ const now=Date.now();if(now-lastResumeRender<500)return;lastResumeRender=now;
+ try{state=loadState();renderAll()}catch(err){console.error("Resume render failed",err)}
+}
+window.addEventListener("pageshow",resumeAppView);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")resumeAppView()});
+window.addEventListener("focus",resumeAppView);
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 renderAll();
