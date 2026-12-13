@@ -21,3 +21,70 @@
 .pdf-range{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
 .pdf-range label{display:flex;flex-direction:column;gap:6px;font-size:10px;color:#dce4d8}
 .pdf-range input{min-width:0;width:100%;border:1px solid #394438;border-radius:11px;background:#202820;color:var(--text);padding:11px 9px;font:inherit;color-scheme:dark}
+
+/* Refined custom line icons — replace emoji/glyph shortcuts throughout the app */
+.ui-icon{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tab-icon{display:grid;place-items:center;width:25px;height:25px}
+.tab-icon .ui-icon{width:21px;height:21px;stroke-width:1.8}
+.tab.active .tab-icon{color:var(--green)}
+.icon-button{display:grid;place-items:center;color:#c6d0c1}
+.settings-svg{width:20px;height:20px;stroke-width:1.7}
+.task-icon{color:var(--green);background:linear-gradient(145deg,#2b3826,#202a1e);border:1px solid #3b4b34;box-shadow:inset 0 1px 0 #ffffff0b}
+.task-icon .category-svg{width:22px;height:22px;stroke-width:1.65}
+.filter-chip{display:inline-flex;align-items:center;gap:6px}
+.filter-svg{width:14px;height:14px;stroke-width:1.8}
+.filter-chip.active .filter-svg{color:#26331b}
+.schedule-preview .task-icon{display:grid;place-items:center}
+.calendar-task .task-icon{width:16px;height:16px;border:0;background:transparent;box-shadow:none;border-radius:0;padding:0;color:inherit}
+.calendar-task .task-icon .category-svg{width:13px;height:13px;stroke-width:1.8}
+
+/* PDF date-range controls: prevent date fields from overlapping */
+.pdf-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;width:100%;min-width:0}
+.pdf-range>label{display:flex;flex-direction:column;align-items:stretch;gap:7px;width:100%;min-width:0;max-width:100%;overflow:hidden}
+.pdf-range>label input[type="date"]{display:block;width:100%;min-width:0;max-width:100%;height:43px;padding:9px 8px;margin:0;box-sizing:border-box;border:1px solid #465443;border-radius:11px;background:#202820;color:var(--text);font-size:11px;color-scheme:dark}
+.pdf-range>label input[type="date"]:focus{outline:1px solid var(--green);border-color:var(--green)}
+@media(max-width:390px){.pdf-range{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* Filled, softly illustrated category pictograms; consistent with FORM's dark-luxe palette */
+.category-svg{
+ fill:currentColor;
+ stroke:none !important;
+ filter:drop-shadow(0 1px 1px rgba(0,0,0,.16));
+}
+.task-icon .category-svg{width:23px;height:23px}
+.filter-svg.category-svg{width:15px;height:15px}
+.calendar-task .category-svg{width:14px;height:14px}
+
+/* V10 anatomical pictograms: preserve layered muscle highlight fills */
+.category-svg{stroke:none !important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+
+.task-icon .category-svg{width:25px;height:25px}
+.filter-svg.category-svg{width:16px;height:16px}
+.calendar-task .category-svg{width:15px;height:15px}
+
+/* V11: reference-matched neon contour category illustrations */
+.category-svg{
+ width:100%;height:100%;
+ fill:none !important;
+ stroke:#BDF34A !important;
+ stroke-width:1.05;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+ filter:none;
+}
+.category-svg [fill="#BDF34A"]{fill:#BDF34A !important;stroke:#BDF34A !important}
+.task-icon{
+ width:54px;height:54px;min-width:54px;
+ display:grid;place-items:center;
+ border-radius:15px;
+ background:#243B20;
+ border:1px solid rgba(189,243,74,.08);
+ color:#BDF34A;
+ padding:8px;
+}
+.task-icon .category-svg{width:100%;height:100%}
+.filter-chip .category-svg{width:18px;height:18px;stroke-width:1.35}
+.calendar-task .task-icon{width:16px;height:16px;min-width:16px;padding:0;border:0;border-radius:0;background:transparent}
+.calendar-task .category-svg{width:16px;height:16px;stroke-width:1.25}
+
+.calendar-task i .category-svg{width:15px;height:15px;stroke-width:1.2}
